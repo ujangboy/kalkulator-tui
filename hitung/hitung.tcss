@@ -162,7 +162,7 @@ Button:disabled {
     height: 1;
     padding: 0 2;
     margin-top: 1;
-    color: $text-muted;
+    color: $section;
     text-style: bold;
 }
 
@@ -176,7 +176,7 @@ Button:disabled {
     padding: 0 1 0 1;
     margin: 0;
     background: transparent;
-    color: $text-muted;
+    color: $foreground;
     content-align: left middle;
     text-align: left;
     text-style: none;
@@ -197,16 +197,16 @@ Button:disabled {
 }
 
 #sidebar .side-btn.-active {
-    background: $surface;
-    color: $primary;
-    border-left: heavy $primary;
+    background: $warning 14%;
+    color: $warning;
+    border-left: heavy $warning;
     text-style: bold;
 }
 
 #sidebar .side-btn.-active:hover {
-    background: $hover;
-    color: $primary;
-    border-left: heavy $primary;
+    background: $warning 20%;
+    color: $warning;
+    border-left: heavy $warning;
 }
 
 #tools {
@@ -239,7 +239,7 @@ CalculatorDisplay {
 }
 
 .calc-result {
-    color: $success;
+    color: $result;
     text-style: bold;
     height: auto;
     min-height: 2;
@@ -252,7 +252,7 @@ CalculatorDisplay {
 }
 
 .calc-status {
-    color: $text-muted;
+    color: $hint;
     height: 1;
     text-align: right;
 }
@@ -380,6 +380,14 @@ NumericKeypad {
     border: none;
     margin-bottom: 0;
 }
+
+/* ---------- roomy: tinggi >= 30, sidebar & Standard lebih lega ---------- */
+#shell.-roomy #sidebar .side-section { margin-top: 0; }
+#shell.-roomy #sidebar .side-btn { height: 2; }
+#shell.-roomy StandardTool CalculatorDisplay { min-height: 8; }
+#shell.-roomy StandardTool .calc-result { min-height: 3; }
+#shell.-roomy StandardTool ScientificKeypad { grid-gutter: 1 2; }
+#shell.-compact.-roomy StandardTool ScientificKeypad { grid-gutter: 0 2; }
 
 /* Base key: fills grid cell, rounded, centered */
 #tools .key,
