@@ -28,12 +28,19 @@ def build_theme(*, mode: str = "dark", accent: str = "blue") -> Theme:
         warning = "#E9B96E"
         error = "#ED7777"
         secondary = "#65A2FF"
+        # Token polish: header sidebar, hint display, dan angka hasil.
+        section = "#6FA8B8"
+        hint = "#7FA6C9"
+        result = "#5FD7E8"
     else:
         fg, bg, surface, panel, border, muted = "#1B2430", "#F4F7FB", "#FFFFFF", "#EEF3F8", "#C8D3E1", "#5C6B7A"
         success = "#2F855A"
         warning = "#B7791F"
         error = "#C53030"
         secondary = "#2F6FEB"
+        section = "#3C7A86"
+        hint = "#4A6F8F"
+        result = "#0E7490"
     name = f"hitung-{mode}-{accent}"
     hover = "#1D2A3C" if dark else "#E6EEF8"
     return Theme(
@@ -57,6 +64,9 @@ def build_theme(*, mode: str = "dark", accent: str = "blue") -> Theme:
             "hover": hover,
             "sidebar": panel,
             "danger": error,
+            "section": section,
+            "hint": hint,
+            "result": result,
         },
     )
 
