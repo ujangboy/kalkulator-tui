@@ -1,6 +1,9 @@
+import pytest
 from textual.color import Color
 
 from hitung.app import HitungApp
+from hitung.config import Settings
+from hitung.storage import Storage
 
 
 async def test_roomy_class_and_active_marker(tmp_path):
@@ -37,10 +40,10 @@ async def test_sidebar_and_display_polish(tmp_path):
         await pilot.pause()
         standard = app.query_one("#side-standard")
         assert standard.region.height == 2
-        # Textual menghitung $warning (#E9B96E) menjadi #E8B96E di styles.
-        assert standard.styles.color == Color.parse("#E8B96E")
+        # Token kustom $active dipakai apa adanya (#E9B96E), beda 1 dari $warning.
+        assert standard.styles.color == Color.parse("#E9B96E")
         assert standard.styles.border_left[0] == "heavy"
-        assert standard.styles.border_left[1] == Color.parse("#E8B96E")
+        assert standard.styles.border_left[1] == Color.parse("#E9B96E")
         assert app.query_one("#side-dashboard").styles.color == Color.parse("#E5ECF5")
         assert app.query_one(".side-section").styles.color == Color.parse("#6FA8B8")
         result = app.query_one("#calc-result")
@@ -89,3 +92,27 @@ async def test_roomy_narrow_width_keeps_keys_on_grid(tmp_path):
         equals = app.query_one("#key-equals")
         assert equals.region.width > 0
         assert equals.region.x + equals.region.width <= 60
+
+
+@pytest.mark.parametrize("height", [38, 39])
+async def test_roomy_layout_fits_at_38_and_39_rows(tmp_path, height):
+    app = HitungApp(data_dir=tmp_path)
+    async with app.run_test(size=(120, height)) as pilot:
+        await pilot.pause()
+        equals = app.query_one("#key-equals")
+        assert app.query_one("#calc-result").region.height == 3
+        assert equals.region.y + equals.region.height <= height
+
+
+async def test_light_theme_sidebar_uses_accessible_amber(tmp_path):
+    Storage(tmp_path).save_settings(Settings(theme="light", accent="rose"))
+    app = HitungApp(data_dir=tmp_path)
+    async with app.run_test(size=(100, 30)) as pilot:
+        await pilot.pause()
+        standard = app.query_one("#side-standard")
+        # Token $active (#7A4E0E) dipakai untuk teks dan border kiri item aktif.
+        assert standard.styles.color == Color.parse("#7A4E0E")
+        assert standard.styles.border_left[0] == "heavy"
+        assert standard.styles.border_left[1] == Color.parse("#7A4E0E")
+        assert app.query_one(".side-section").styles.color == Color.parse("#33707C")
+        assert app.query_one("#calc-result").styles.color == Color.parse("#0E7490")

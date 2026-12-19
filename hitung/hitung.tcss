@@ -198,15 +198,15 @@ Button:disabled {
 
 #sidebar .side-btn.-active {
     background: $warning 14%;
-    color: $warning;
-    border-left: heavy $warning;
+    color: $active;
+    border-left: heavy $active;
     text-style: bold;
 }
 
 #sidebar .side-btn.-active:hover {
     background: $warning 20%;
-    color: $warning;
-    border-left: heavy $warning;
+    color: $active;
+    border-left: heavy $active;
 }
 
 #tools {
@@ -384,7 +384,8 @@ NumericKeypad {
 /* ---------- roomy: tinggi >= 30, sidebar & Standard lebih lega ---------- */
 #shell.-roomy #sidebar .side-section { margin-top: 0; }
 #shell.-roomy #sidebar .side-btn { height: 2; }
-#shell.-roomy StandardTool CalculatorDisplay { min-height: 8; }
+/* margin-top 0 bikin display naik 1 baris: hasil 3 baris tetap muat mulai tinggi 38. */
+#shell.-roomy StandardTool CalculatorDisplay { min-height: 8; margin-top: 0; }
 #shell.-roomy StandardTool .calc-result { min-height: 3; }
 #shell.-roomy StandardTool ScientificKeypad { grid-gutter: 1 2; }
 #shell.-compact.-roomy StandardTool ScientificKeypad { grid-gutter: 0 2; }

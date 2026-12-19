@@ -32,15 +32,19 @@ def build_theme(*, mode: str = "dark", accent: str = "blue") -> Theme:
         section = "#6FA8B8"
         hint = "#7FA6C9"
         result = "#5FD7E8"
+        # Amber terang untuk teks/border item sidebar yang sedang aktif.
+        active = "#E9B96E"
     else:
         fg, bg, surface, panel, border, muted = "#1B2430", "#F4F7FB", "#FFFFFF", "#EEF3F8", "#C8D3E1", "#5C6B7A"
         success = "#2F855A"
         warning = "#B7791F"
         error = "#C53030"
         secondary = "#2F6FEB"
-        section = "#3C7A86"
+        section = "#33707C"
         hint = "#4A6F8F"
         result = "#0E7490"
+        # Amber lebih gelap supaya teks item aktif tetap terbaca di latar terang.
+        active = "#7A4E0E"
     name = f"hitung-{mode}-{accent}"
     hover = "#1D2A3C" if dark else "#E6EEF8"
     return Theme(
@@ -67,6 +71,7 @@ def build_theme(*, mode: str = "dark", accent: str = "blue") -> Theme:
             "section": section,
             "hint": hint,
             "result": result,
+            "active": active,
         },
     )
 
