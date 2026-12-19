@@ -49,3 +49,43 @@ async def test_sidebar_and_display_polish(tmp_path):
         assert app.query_one("#calc-status").styles.color == Color.parse("#7FA6C9")
         assert app.query_one("#calc-angle").styles.color == Color.parse("#96A4B7")
         assert app.query_one("#calc-expression").styles.color == Color.parse("#96A4B7")
+
+
+async def test_keypad_colors_and_fit(tmp_path):
+    app = HitungApp(data_dir=tmp_path)
+    async with app.run_test(size=(100, 30)) as pilot:
+        await pilot.pause()
+        key7 = app.query_one("#key-7")
+        divide = app.query_one("#key-divide")
+        clear = app.query_one("#key-clear")
+        equals = app.query_one("#key-equals")
+        assert key7.styles.background == Color.parse("#13243A")
+        assert key7.styles.color == Color.parse("#F2F6FC")
+        assert divide.styles.background == Color.parse("#143A66")
+        assert tuple(divide.styles.border_top) == ("round", Color.parse("#4C9BFF"))
+        assert clear.styles.background == Color.parse("#5E1B26")
+        assert tuple(clear.styles.border_top) == ("round", Color.parse("#F07A7A"))
+        # $warning dihitung Textual sebagai #E8B96E (sumber tema #E9B96E).
+        assert equals.styles.background == Color.parse("#E8B96E")
+        assert equals.styles.color == Color.parse("#1A1206")
+        assert tuple(equals.styles.border_top) == ("round", Color.parse("#E8B96E"))
+        assert equals.region.height == key7.region.height == 3
+        assert equals.region.y + equals.region.height <= 30
+
+
+async def test_roomy_layout_fits_at_120x40(tmp_path):
+    app = HitungApp(data_dir=tmp_path)
+    async with app.run_test(size=(120, 40)) as pilot:
+        await pilot.pause()
+        equals = app.query_one("#key-equals")
+        assert app.query_one("#calc-result").region.height == 3
+        assert equals.region.y + equals.region.height <= 40
+
+
+async def test_roomy_narrow_width_keeps_keys_on_grid(tmp_path):
+    app = HitungApp(data_dir=tmp_path)
+    async with app.run_test(size=(60, 30)) as pilot:
+        await pilot.pause()
+        equals = app.query_one("#key-equals")
+        assert equals.region.width > 0
+        assert equals.region.x + equals.region.width <= 60

@@ -405,20 +405,20 @@ NumericKeypad .key {
     text-style: bold;
 }
 
-/* Color hierarchy: operator biru, clear merah */
+/* Color hierarchy: angka biru gelap, operator biru terang, clear merah, equals amber */
 #tools .key.key-numeric,
-NumericKeypad .key.key-numeric { background: #151E2C; border: round #34465E; color: #E5ECF5; }
+NumericKeypad .key.key-numeric { background: #13243A; border: round #2F4C70; color: #F2F6FC; }
 #tools .key.key-operator,
-NumericKeypad .key.key-operator { background: #163566; border: round #4389F5; color: #FFFFFF; }
+NumericKeypad .key.key-operator { background: #143A66; border: round #4C9BFF; color: #FFFFFF; }
 #tools .key.key-utility,
-NumericKeypad .key.key-utility { background: #182334; border: round #3E5878; color: #E5ECF5; }
-#tools .key.key-scientific { background: #162131; border: round #3A4F6B; color: #DCE7F5; }
+NumericKeypad .key.key-utility { background: #182334; border: round #3E5878; color: #EAF1FA; }
+#tools .key.key-scientific { background: #162131; border: round #3A4F6B; color: #EAF1FA; }
 #tools .key.key-clear,
-NumericKeypad .key.key-clear { background: #5A1F28; border: round #ED7777; color: #FFFFFF; }
+NumericKeypad .key.key-clear { background: #5E1B26; border: round #F07A7A; color: #FFF5F5; }
 #tools .key.key-backspace,
-NumericKeypad .key.key-backspace { background: #263446; border: round #60748E; color: #E5ECF5; }
+NumericKeypad .key.key-backspace { background: #263446; border: round #60748E; color: #EAF1FA; }
 #tools .key.key-equals,
-NumericKeypad .key.key-equals { background: $primary; border: round $primary; color: $background; text-style: bold; }
+NumericKeypad .key.key-equals { background: $warning; border: round $warning; color: #1A1206; text-style: bold; }
 
 /* 5 states */
 #tools .key:hover,
@@ -427,14 +427,12 @@ NumericKeypad .key:hover {
     border: round $secondary;
     color: $foreground;
 }
+#tools .key.key-numeric:hover,
+NumericKeypad .key.key-numeric:hover { background: #1B3350; border: round #4C9BFF; color: #FFFFFF; }
 #tools .key.key-operator:hover,
-NumericKeypad .key.key-operator:hover { background: #1E4A8A; border: round #65A2FF; color: #FFFFFF; }
+NumericKeypad .key.key-operator:hover { background: #1B4F8A; border: round #7AB8FF; color: #FFFFFF; }
 #tools .key.key-equals:hover,
-NumericKeypad .key.key-equals:hover {
-    background: $secondary;
-    border: round $secondary;
-    color: $background;
-}
+NumericKeypad .key.key-equals:hover { background: #F2C97D; border: round #F2C97D; color: #1A1206; }
 #tools .key.key-clear:hover,
 NumericKeypad .key.key-clear:hover { background: #7A2733; border: round #FF9A9A; color: #FFFFFF; }
 #tools .key.key-backspace:hover,
@@ -448,14 +446,14 @@ NumericKeypad .key:focus {
     text-style: bold;
 }
 #tools .key.key-operator:focus,
-NumericKeypad .key.key-operator:focus { border: heavy #65A2FF; background: #1E4A8A; color: #FFFFFF; }
+NumericKeypad .key.key-operator:focus { border: heavy #7AB8FF; background: #1B4F8A; color: #FFFFFF; }
 #tools .key.key-clear:focus,
 NumericKeypad .key.key-clear:focus { border: heavy #FF9A9A; background: #7A2733; color: #FFFFFF; }
 #tools .key.key-equals:focus,
 NumericKeypad .key.key-equals:focus {
     border: heavy $foreground;
-    background: $secondary;
-    color: $background;
+    background: #F2C97D;
+    color: #1A1206;
 }
 
 #tools .key.-active,
