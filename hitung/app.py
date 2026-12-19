@@ -31,6 +31,8 @@ from .widgets.standard_tool import StandardTool
 SIDEBAR_MIN_WIDTH = 96
 MIN_WIDTH = 60
 MIN_HEIGHT = 18
+# Di tinggi ini sidebar dan hasil kalkulator mendapat ruang ekstra.
+ROOMY_MIN_HEIGHT = 30
 
 CONTENT_TOOLS = frozenset(
     {"dashboard", "standard", "scientific", "converter", "percentage", "tip"}
@@ -139,6 +141,7 @@ class HitungApp(App[None]):
             shell.display = fits
             shell.set_class(size.height < 34, "-compact")
             shell.set_class(size.height < 24, "-tiny")
+            shell.set_class(size.height >= ROOMY_MIN_HEIGHT, "-roomy")
             self.query_one("#too-small", Static).display = not fits
         except NoMatches:
             pass

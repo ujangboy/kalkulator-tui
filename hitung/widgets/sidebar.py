@@ -36,6 +36,13 @@ SECTIONS: tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...] = (
     ),
 )
 
+# Label tanpa ikon, dipakai ulang saat ikon aktif/nonaktif berganti.
+_ITEM_LABELS: dict[str, str] = {
+    f"side-{tool_id}": label
+    for _section, items in SECTIONS
+    for tool_id, _icon, label in items
+}
+
 
 class Sidebar(Vertical):
     """Daftar alat; tombol memanggil ``app.open_tool``."""
@@ -107,7 +114,13 @@ class Sidebar(Vertical):
         self.app.open_tool(button_id.removeprefix("side-"))
 
     def set_active(self, tool_id: str) -> None:
-        """Tandai tombol alat yang sedang aktif (indikator tetap terlihat)."""
+        """Tandai tombol alat aktif dan pasang ikon ▶ pada tombol itu."""
+        active_id = f"side-{tool_id}"
         for button in self.query(".side-btn"):
-            if button.id:
-                button.set_class(button.id == f"side-{tool_id}", "-active")
+            label = _ITEM_LABELS.get(button.id or "")
+            if label is None:
+                continue
+            is_active = button.id == active_id
+            icon = "▶" if is_active else "▸"
+            button.label = f"{icon}  {label}"
+            button.set_class(is_active, "-active")
