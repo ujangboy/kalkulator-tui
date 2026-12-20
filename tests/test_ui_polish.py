@@ -157,3 +157,24 @@ async def test_light_theme_sidebar_uses_accessible_amber(tmp_path):
         assert standard.styles.border_left[1] == Color.parse("#7A4E0E")
         assert app.query_one(".side-section").styles.color == Color.parse("#33707C")
         assert app.query_one("#calc-result").styles.color == Color.parse("#0E7490")
+
+
+async def test_key_focus_and_active_use_thin_border(tmp_path):
+    """Fokus/aktif di area kalkulator: border tipis round, dibedakan lewat warna."""
+    app = HitungApp(data_dir=tmp_path)
+    async with app.run_test(size=(100, 30)) as pilot:
+        await pilot.pause()
+        key7 = app.query_one("#key-7")
+        normal = tuple(key7.styles.border_top)
+        key7.focus()
+        await pilot.pause()
+        focused = tuple(key7.styles.border_top)
+        # Round satu lapis; kalau aturan :focus key hilang, `Button:focus` (double) yang menang.
+        assert focused[0] == "round"
+        # Fokus tetap terlihat: warna border berubah dari state normal ($primary #4389F5 vs #2F4C70).
+        assert focused[1] != normal[1]
+        # State -active juga round (bukan heavy).
+        key4 = app.query_one("#key-4")
+        key4.add_class("-active")
+        await pilot.pause()
+        assert tuple(key4.styles.border_top)[0] == "round"

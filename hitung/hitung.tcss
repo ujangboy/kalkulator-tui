@@ -448,18 +448,18 @@ NumericKeypad .key.key-backspace:hover { background: #31465F; border: round #8AA
 
 #tools .key:focus,
 NumericKeypad .key:focus {
-    border: heavy $primary;
+    border: round $primary;
     background: $hover;
     color: $foreground;
     text-style: bold;
 }
 #tools .key.key-operator:focus,
-NumericKeypad .key.key-operator:focus { border: heavy #7AB8FF; background: #1B4F8A; color: #FFFFFF; }
+NumericKeypad .key.key-operator:focus { border: round #7AB8FF; background: #1B4F8A; color: #FFFFFF; }
 #tools .key.key-clear:focus,
-NumericKeypad .key.key-clear:focus { border: heavy #FF9A9A; background: #7A2733; color: #FFFFFF; }
+NumericKeypad .key.key-clear:focus { border: round #FF9A9A; background: #7A2733; color: #FFFFFF; }
 #tools .key.key-equals:focus,
 NumericKeypad .key.key-equals:focus {
-    border: heavy $foreground;
+    border: round $foreground;
     background: #F2C97D;
     color: #1A1206;
 }
@@ -467,7 +467,7 @@ NumericKeypad .key.key-equals:focus {
 #tools .key.-active,
 NumericKeypad .key.-active {
     background: $panel;
-    border: heavy $secondary;
+    border: round $secondary;
 }
 
 #tools .key:disabled,
