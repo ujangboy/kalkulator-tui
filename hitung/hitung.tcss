@@ -306,9 +306,15 @@ NumericKeypad {
 
 #shell.-compact ScientificKeypad,
 #shell.-compact NumericKeypad {
-    grid-gutter: 0 1;
+    grid-gutter: 1 1;
     padding: 0 1;
 }
+/* Sel ikut mengecil (2) supaya celah antar baris = 1 latar gelap. */
+#shell.-compact ScientificKeypad { grid-rows: 2 2 2 2 2 2 2; }
+#shell.-compact ScientificKeypad.cols-7 { grid-rows: 2 2 2 2 2 2; }
+#shell.-compact NumericKeypad { grid-rows: 2 2 2 2 2; }
+#shell.-compact #tools .key,
+#shell.-compact NumericKeypad .key { height: 2; min-height: 2; }
 
 #shell.-tiny CalculatorDisplay {
     padding: 0 1;
@@ -388,7 +394,8 @@ NumericKeypad {
 #shell.-roomy StandardTool CalculatorDisplay { min-height: 8; margin-top: 0; }
 #shell.-roomy StandardTool .calc-result { min-height: 3; }
 #shell.-roomy StandardTool ScientificKeypad { grid-gutter: 1 2; }
-#shell.-compact.-roomy StandardTool ScientificKeypad { grid-gutter: 0 2; }
+/* Compact harus menang atas -roomy non-compact (baris 390: 1 2) agar gutter seragam 1 1. */
+#shell.-compact.-roomy StandardTool ScientificKeypad { grid-gutter: 1 1; }
 
 /* Base key: fills grid cell, rounded, centered */
 #tools .key,

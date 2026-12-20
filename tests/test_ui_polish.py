@@ -72,7 +72,8 @@ async def test_keypad_colors_and_fit(tmp_path):
         assert equals.styles.background == Color.parse("#E8B96E")
         assert equals.styles.color == Color.parse("#1A1206")
         assert tuple(equals.styles.border_top) == ("round", Color.parse("#E8B96E"))
-        assert equals.region.height == key7.region.height == 3
+        # Mode compact: tombol tinggi 2 supaya ada celah 1 baris antar baris.
+        assert equals.region.height == key7.region.height == 2
         assert equals.region.y + equals.region.height <= 30
 
 
@@ -83,6 +84,11 @@ async def test_roomy_layout_fits_at_120x40(tmp_path):
         equals = app.query_one("#key-equals")
         assert app.query_one("#calc-result").region.height == 3
         assert equals.region.y + equals.region.height <= 40
+        # Non-compact tidak berubah: tombol tetap tinggi 3 dan celah baris tetap 1.
+        key7 = app.query_one("#key-7")
+        key4 = app.query_one("#key-4")
+        assert key7.region.height == 3
+        assert key4.region.y >= key7.region.y + key7.region.height + 1
 
 
 async def test_roomy_narrow_width_keeps_keys_on_grid(tmp_path):
@@ -92,6 +98,41 @@ async def test_roomy_narrow_width_keeps_keys_on_grid(tmp_path):
         equals = app.query_one("#key-equals")
         assert equals.region.width > 0
         assert equals.region.x + equals.region.width <= 60
+
+
+async def test_compact_grid_has_even_gaps(tmp_path):
+    """100x30 (compact): baris & kolom tombol dipisah latar gelap - tidak menyambung."""
+    app = HitungApp(data_dir=tmp_path)
+    async with app.run_test(size=(100, 30)) as pilot:
+        await pilot.pause()
+        key7 = app.query_one("#key-7")
+        key4 = app.query_one("#key-4")  # satu kolom tepat di bawah key-7
+        key8 = app.query_one("#key-8")  # satu kolom tepat di kanan key-7
+        # Celah baris minimal 1 sel penuh: y(key-4) >= bawah(key-7) + 1
+        assert key4.region.y >= key7.region.y + key7.region.height + 1
+        # Celah kolom tetap minimal 1
+        assert key8.region.x >= key7.region.x + key7.region.width + 1
+        # Keypad masih muat: baris "=" tidak keluar layar
+        equals = app.query_one("#key-equals")
+        assert equals.region.y + equals.region.height <= 30
+
+
+async def test_compact_keypads_shrink_on_scientific_and_converter(tmp_path):
+    """Scientific (prefix sci-, 7 kolom) & Converter (prefix conv-) ikut tinggi 2."""
+    app = HitungApp(data_dir=tmp_path)
+    async with app.run_test(size=(100, 30)) as pilot:
+        await pilot.pause()
+        await pilot.click("#side-scientific")
+        await pilot.pause()
+        assert app.query_one("#sci-key-sqrt").region.height == 2
+        sci_eq = app.query_one("#sci-key-equals")
+        assert sci_eq.region.y + sci_eq.region.height <= 30
+
+        await pilot.click("#side-converter")
+        await pilot.pause()
+        assert app.query_one("#conv-key-7").region.height == 2
+        conv_eq = app.query_one("#conv-key-equals")
+        assert conv_eq.region.y + conv_eq.region.height <= 30
 
 
 @pytest.mark.parametrize("height", [38, 39])
