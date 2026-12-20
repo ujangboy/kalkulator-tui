@@ -50,7 +50,7 @@ FooterKey .footer-key--description {
 Button {
     min-width: 0;
     height: 3;
-    border: round $border;
+    border: tall $border;
     background: $surface;
     color: $foreground;
     content-align: center middle;
@@ -58,57 +58,57 @@ Button {
 
 Button:hover {
     background: $hover;
-    border: round $primary;
+    border: tall $primary;
     color: $foreground;
 }
 
 Button:focus {
-    border: double $primary;
+    border: tall $primary;
     background: $hover;
     color: $foreground;
     text-style: bold;
 }
 
 Button.-active {
-    border: round $primary;
+    border: tall $primary;
     background: $hover;
 }
 
 Button.-style-default {
-    border: round $border;
+    border: tall $border;
     background: $surface;
 }
 
 Button.-style-default:hover {
     background: $hover;
-    border: round $primary;
+    border: tall $primary;
 }
 
 Button.-primary,
 Button.-style-primary {
     background: $primary;
     color: $background;
-    border: round $primary;
+    border: tall $primary;
     text-style: bold;
 }
 
 Button.-primary:hover,
 Button.-style-primary:hover {
     background: $secondary;
-    border: round $secondary;
+    border: tall $secondary;
     color: $background;
 }
 
 Button.-primary:focus,
 Button.-style-primary:focus {
-    border: double $foreground;
+    border: tall $foreground;
     background: $secondary;
     color: $background;
 }
 
 Button.-error,
 Button.danger {
-    border: round $error;
+    border: tall $error;
     color: $error;
     background: $surface;
 }
@@ -116,14 +116,14 @@ Button.danger {
 Button.-error:hover,
 Button.danger:hover {
     background: $error 20%;
-    border: round $error;
+    border: tall $error;
     color: $foreground;
 }
 
 Button:disabled {
     opacity: 55%;
     color: $text-muted;
-    border: round $border;
+    border: tall $border;
     background: $surface;
 }
 
@@ -138,7 +138,7 @@ Button:disabled {
     min-width: 22;
     height: 100%;
     background: $panel;
-    border-right: solid $border;
+    border-right: tall $border;
     padding: 0 0 1 0;
     overflow-y: auto;
 }
@@ -154,7 +154,7 @@ Button:disabled {
     height: 1;
     padding: 0 2 1 2;
     color: $text-muted;
-    border-bottom: solid $border;
+    border-bottom: tall $border;
     margin-bottom: 1;
 }
 
@@ -221,7 +221,7 @@ CalculatorDisplay {
     padding: 1 2;
     margin: 1 2 0 2;
     background: $surface;
-    border: round $border;
+    border: tall $border;
 }
 
 .calc-angle {
@@ -405,7 +405,7 @@ NumericKeypad .key {
     height: 3;
     min-height: 3;
     padding: 0;
-    border: round $border;
+    border: tall $border;
     background: $surface;
     color: $foreground;
     content-align: center middle;
@@ -415,51 +415,51 @@ NumericKeypad .key {
 
 /* Color hierarchy: angka biru gelap, operator biru terang, clear merah, equals amber */
 #tools .key.key-numeric,
-NumericKeypad .key.key-numeric { background: #13243A; border: round #2F4C70; color: #F2F6FC; }
+NumericKeypad .key.key-numeric { background: #13243A; border: tall #2F4C70; color: #F2F6FC; }
 #tools .key.key-operator,
-NumericKeypad .key.key-operator { background: #143A66; border: round #4C9BFF; color: #FFFFFF; }
+NumericKeypad .key.key-operator { background: #143A66; border: tall #4C9BFF; color: #FFFFFF; }
 #tools .key.key-utility,
-NumericKeypad .key.key-utility { background: #182334; border: round #3E5878; color: #EAF1FA; }
-#tools .key.key-scientific { background: #162131; border: round #3A4F6B; color: #EAF1FA; }
+NumericKeypad .key.key-utility { background: #182334; border: tall #3E5878; color: #EAF1FA; }
+#tools .key.key-scientific { background: #162131; border: tall #3A4F6B; color: #EAF1FA; }
 #tools .key.key-clear,
-NumericKeypad .key.key-clear { background: #5E1B26; border: round #F07A7A; color: #FFF5F5; }
+NumericKeypad .key.key-clear { background: #5E1B26; border: tall #F07A7A; color: #FFF5F5; }
 #tools .key.key-backspace,
-NumericKeypad .key.key-backspace { background: #263446; border: round #60748E; color: #EAF1FA; }
+NumericKeypad .key.key-backspace { background: #263446; border: tall #60748E; color: #EAF1FA; }
 #tools .key.key-equals,
-NumericKeypad .key.key-equals { background: $warning; border: round $warning; color: #1A1206; text-style: bold; }
+NumericKeypad .key.key-equals { background: $warning; border: tall $warning; color: #1A1206; text-style: bold; }
 
 /* 5 states */
 #tools .key:hover,
 NumericKeypad .key:hover {
     background: $hover;
-    border: round $secondary;
+    border: tall $secondary;
     color: $foreground;
 }
 #tools .key.key-numeric:hover,
-NumericKeypad .key.key-numeric:hover { background: #1B3350; border: round #4C9BFF; color: #FFFFFF; }
+NumericKeypad .key.key-numeric:hover { background: #1B3350; border: tall #4C9BFF; color: #FFFFFF; }
 #tools .key.key-operator:hover,
-NumericKeypad .key.key-operator:hover { background: #1B4F8A; border: round #7AB8FF; color: #FFFFFF; }
+NumericKeypad .key.key-operator:hover { background: #1B4F8A; border: tall #7AB8FF; color: #FFFFFF; }
 #tools .key.key-equals:hover,
-NumericKeypad .key.key-equals:hover { background: #F2C97D; border: round #F2C97D; color: #1A1206; }
+NumericKeypad .key.key-equals:hover { background: #F2C97D; border: tall #F2C97D; color: #1A1206; }
 #tools .key.key-clear:hover,
-NumericKeypad .key.key-clear:hover { background: #7A2733; border: round #FF9A9A; color: #FFFFFF; }
+NumericKeypad .key.key-clear:hover { background: #7A2733; border: tall #FF9A9A; color: #FFFFFF; }
 #tools .key.key-backspace:hover,
-NumericKeypad .key.key-backspace:hover { background: #31465F; border: round #8AA2C2; }
+NumericKeypad .key.key-backspace:hover { background: #31465F; border: tall #8AA2C2; }
 
 #tools .key:focus,
 NumericKeypad .key:focus {
-    border: round $primary;
+    border: tall $primary;
     background: $hover;
     color: $foreground;
     text-style: bold;
 }
 #tools .key.key-operator:focus,
-NumericKeypad .key.key-operator:focus { border: round #7AB8FF; background: #1B4F8A; color: #FFFFFF; }
+NumericKeypad .key.key-operator:focus { border: tall #7AB8FF; background: #1B4F8A; color: #FFFFFF; }
 #tools .key.key-clear:focus,
-NumericKeypad .key.key-clear:focus { border: round #FF9A9A; background: #7A2733; color: #FFFFFF; }
+NumericKeypad .key.key-clear:focus { border: tall #FF9A9A; background: #7A2733; color: #FFFFFF; }
 #tools .key.key-equals:focus,
 NumericKeypad .key.key-equals:focus {
-    border: round $foreground;
+    border: tall $foreground;
     background: #F2C97D;
     color: #1A1206;
 }
@@ -467,14 +467,14 @@ NumericKeypad .key.key-equals:focus {
 #tools .key.-active,
 NumericKeypad .key.-active {
     background: $panel;
-    border: round $secondary;
+    border: tall $secondary;
 }
 
 #tools .key:disabled,
 NumericKeypad .key:disabled {
     opacity: 45%;
     color: $text-muted;
-    border: round $border;
+    border: tall $border;
     background: $surface;
 }
 
@@ -499,24 +499,24 @@ ConverterTabs .tab {
     min-width: 0;
     height: 3;
     margin: 0;
-    border: round $border;
+    border: tall $border;
     background: $surface;
     color: $text-muted;
 }
 
 ConverterTabs .tab:hover {
     background: $hover;
-    border: round $primary;
+    border: tall $primary;
     color: $foreground;
 }
 
 ConverterTabs .tab:focus {
-    border: double $primary;
+    border: tall $primary;
     color: $foreground;
 }
 
 ConverterTabs .tab.-active {
-    border: round $primary;
+    border: tall $primary;
     background: $hover;
     color: $primary;
     text-style: bold;
@@ -535,17 +535,17 @@ UnitSelector {
     height: auto;
     min-height: 7;
     padding: 0 1;
-    border: round $border;
+    border: tall $border;
     background: $surface;
 }
 
 UnitSelector:hover {
-    border: round $primary 70%;
+    border: tall $primary 70%;
 }
 
 UnitSelector:focus,
 UnitSelector:focus-within {
-    border: double $primary;
+    border: tall $primary;
     background: $surface;
 }
 
@@ -568,7 +568,7 @@ UnitSelector:focus-within {
     height: auto;
     max-height: 10;
     margin: 0 0 1 0;
-    border: round $primary;
+    border: tall $primary;
     background: $surface;
     display: none;
     scrollbar-background: $panel;
@@ -577,7 +577,7 @@ UnitSelector:focus-within {
 }
 
 .unit-list:focus {
-    border: double $primary;
+    border: tall $primary;
 }
 
 .unit-value {
@@ -603,7 +603,7 @@ UnitSelector:focus-within {
     margin-bottom: 1;
     color: $foreground;
     background: $panel;
-    border: round $border;
+    border: tall $border;
     content-align: left middle;
 }
 
@@ -654,24 +654,24 @@ PercentageTool, TipTool {
     min-width: 0;
     height: 3;
     margin-right: 1;
-    border: round $border;
+    border: tall $border;
     background: $surface;
     color: $text-muted;
 }
 
 .pct-mode:hover, .tip-quick:hover {
     background: $hover;
-    border: round $primary;
+    border: tall $primary;
     color: $foreground;
 }
 
 .pct-mode:focus, .tip-quick:focus {
-    border: double $primary;
+    border: tall $primary;
     color: $foreground;
 }
 
 .pct-mode.-active, .tip-quick.-active {
-    border: round $primary;
+    border: tall $primary;
     background: $hover;
     color: $primary;
     text-style: bold;
@@ -683,12 +683,12 @@ PercentageTool, TipTool {
 }
 
 Input {
-    border: round $border;
+    border: tall $border;
     background: $panel;
 }
 
 Input:focus {
-    border: round $primary;
+    border: tall $primary;
 }
 
 #pct-out {
@@ -696,7 +696,7 @@ Input:focus {
     min-height: 3;
     margin-top: 1;
     padding: 1 2;
-    border: round $border;
+    border: tall $border;
     background: $surface;
     color: $success;
 }
@@ -728,7 +728,7 @@ Input:focus {
     height: auto;
     min-height: 3;
     padding: 1 2;
-    border: round $border;
+    border: tall $border;
     background: $surface;
 }
 
@@ -779,7 +779,7 @@ DashboardTool {
     min-height: 3;
     margin-right: 1;
     padding: 0 1;
-    border: round $border;
+    border: tall $border;
     background: $surface;
     color: $foreground;
     text-align: left;
@@ -788,12 +788,12 @@ DashboardTool {
 
 .quick-card:hover {
     background: $hover;
-    border: round $primary;
+    border: tall $primary;
     color: $foreground;
 }
 
 .quick-card:focus {
-    border: double $primary;
+    border: tall $primary;
 }
 
 .section, .section-label {
@@ -867,7 +867,7 @@ DashboardTool {
 #recent-box, #fav-box {
     height: auto;
     min-height: 3;
-    border: round $border;
+    border: tall $border;
     padding: 1;
     background: $panel;
     color: $foreground;
@@ -880,7 +880,7 @@ HistoryScreen, SettingsScreen, HelpScreen, ConfirmScreen, SearchScreen {
 }
 
 #history-box, #settings-box, #help-box, #confirm-box, #search-box {
-    border: round $border;
+    border: tall $border;
     background: $surface;
     padding: 1 2;
     height: auto;
@@ -890,7 +890,7 @@ HistoryScreen, SettingsScreen, HelpScreen, ConfirmScreen, SearchScreen {
 #history-box { width: 90%; max-width: 84; }
 #settings-box { width: 80; max-width: 96%; }
 #help-box { width: 72; max-width: 94%; }
-#confirm-box { width: 60; max-width: 92%; border: round $warning; }
+#confirm-box { width: 60; max-width: 92%; border: tall $warning; }
 #search-box { width: 76; max-width: 96%; }
 
 #history-title, #settings-title, #help-title, #search-title {
@@ -916,7 +916,7 @@ HistoryScreen, SettingsScreen, HelpScreen, ConfirmScreen, SearchScreen {
     height: auto;
     max-height: 14;
     margin-top: 1;
-    border: round $border;
+    border: tall $border;
     background: $panel;
 }
 
@@ -979,21 +979,21 @@ Select {
 }
 
 Select:focus > SelectCurrent {
-    border: round $primary;
+    border: tall $primary;
 }
 
 SelectCurrent {
-    border: round $border;
+    border: tall $border;
     background: $panel;
     color: $foreground;
 }
 
 SelectCurrent:hover {
-    border: round $primary;
+    border: tall $primary;
 }
 
 SelectOverlay, SelectOverlay:focus {
-    border: round $primary;
+    border: tall $primary;
     background: $surface;
     color: $foreground;
     max-height: 12;
@@ -1008,7 +1008,7 @@ OptionList {
 }
 
 OptionList:focus {
-    border: round $primary;
+    border: tall $primary;
 }
 
 OptionList > .option-list--option-highlighted {

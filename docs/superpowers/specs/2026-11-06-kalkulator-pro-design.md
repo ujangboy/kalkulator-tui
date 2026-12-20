@@ -59,7 +59,7 @@ Yang dibuang: `finance`, `electrical`, `math`, `date`, `data` (bin/hex) tools da
 3. **Persentase:** layar `Percentage` dengan mode: X% dari Y, perubahan %, Diskon, Pajak. Dipisah dari Tip.
 4. **Tip:** layar terpisah (bukan tab converter), dengan layout Bill, Tip %, People, dan 4 hasil.
 5. **Tombol `%`:** persentase kontekstual. Jika ekspresi mengandung `+` atau `-`, `10%` diartikan sebagai persentase dari sisi kiri (mis. `200 + 10%` = `220`). Jika tidak ada `+`/`-`, `%` membagi 100. Dihitung di lapisan UI, engine tetap `postfix /100`.
-6. **Gambar referensi:** tidak ada di repo; mengikuti gambar di percakapan. Menggunakan `border: round` di TCSS untuk sudut membulat.
+6. **Gambar referensi:** tidak ada di repo; mengikuti gambar di percakapan. Semula memakai `border: round` untuk sudut membulat, lalu diganti `border: tall` agar garis menempel di tepi sel dan latar isi tidak melewati garis (Textual 8.2.8 tidak punya `border-background`); konsesi: sudut jadi kotak.
 7. **Tombol `⇄`:** menukar ekspresi dengan hasil (ANS). **Tombol `↑`/`↓` di converter:** memindahkan fokus ke FROM / TO.
 
 ## 7. Layout target

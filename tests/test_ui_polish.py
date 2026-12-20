@@ -65,13 +65,13 @@ async def test_keypad_colors_and_fit(tmp_path):
         assert key7.styles.background == Color.parse("#13243A")
         assert key7.styles.color == Color.parse("#F2F6FC")
         assert divide.styles.background == Color.parse("#143A66")
-        assert tuple(divide.styles.border_top) == ("round", Color.parse("#4C9BFF"))
+        assert tuple(divide.styles.border_top) == ("tall", Color.parse("#4C9BFF"))
         assert clear.styles.background == Color.parse("#5E1B26")
-        assert tuple(clear.styles.border_top) == ("round", Color.parse("#F07A7A"))
+        assert tuple(clear.styles.border_top) == ("tall", Color.parse("#F07A7A"))
         # $warning dihitung Textual sebagai #E8B96E (sumber tema #E9B96E).
         assert equals.styles.background == Color.parse("#E8B96E")
         assert equals.styles.color == Color.parse("#1A1206")
-        assert tuple(equals.styles.border_top) == ("round", Color.parse("#E8B96E"))
+        assert tuple(equals.styles.border_top) == ("tall", Color.parse("#E8B96E"))
         # Mode compact: tombol tinggi 2 supaya ada celah 1 baris antar baris.
         assert equals.region.height == key7.region.height == 2
         assert equals.region.y + equals.region.height <= 30
@@ -160,7 +160,7 @@ async def test_light_theme_sidebar_uses_accessible_amber(tmp_path):
 
 
 async def test_key_focus_and_active_use_thin_border(tmp_path):
-    """Fokus/aktif di area kalkulator: border tipis round, dibedakan lewat warna."""
+    """Fokus/aktif di area kalkulator: border tipis tall, dibedakan lewat warna."""
     app = HitungApp(data_dir=tmp_path)
     async with app.run_test(size=(100, 30)) as pilot:
         await pilot.pause()
@@ -169,12 +169,24 @@ async def test_key_focus_and_active_use_thin_border(tmp_path):
         key7.focus()
         await pilot.pause()
         focused = tuple(key7.styles.border_top)
-        # Round satu lapis; kalau aturan :focus key hilang, `Button:focus` (double) yang menang.
-        assert focused[0] == "round"
+        # Tall satu lapis; kalau aturan :focus key hilang, `Button:focus` yang menang (double).
+        assert focused[0] == "tall"
         # Fokus tetap terlihat: warna border berubah dari state normal ($primary #4389F5 vs #2F4C70).
         assert focused[1] != normal[1]
-        # State -active juga round (bukan heavy).
+        # State -active juga tall (bukan heavy).
         key4 = app.query_one("#key-4")
         key4.add_class("-active")
         await pilot.pause()
-        assert tuple(key4.styles.border_top)[0] == "round"
+        assert tuple(key4.styles.border_top)[0] == "tall"
+
+
+async def test_borders_use_tall_without_background_spill(tmp_path):
+    """Border tall menempel di tepi sel, jadi latar isi tidak melewati garis."""
+    app = HitungApp(data_dir=tmp_path)
+    async with app.run_test(size=(100, 30)) as pilot:
+        await pilot.pause()
+        display = app.query_one("#calc-display")
+        assert display.styles.border_top[0] == "tall"
+        assert display.styles.border_left[0] == "tall"
+        sidebar = app.query_one("#sidebar")
+        assert sidebar.styles.border_right[0] == "tall"
